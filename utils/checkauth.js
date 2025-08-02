@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken'
 import errorReq from '../error.js'
 
-export default(req, res, next) => {
+const auth = (req, res, next) => {
    const token = (req.headers.authorization || '').replace(/Bearer\s?/, '')
    if(token) {
     
@@ -15,3 +15,5 @@ export default(req, res, next) => {
 
    } else { errorReq(403, 'Forbidden') }
 }
+
+export default auth;
