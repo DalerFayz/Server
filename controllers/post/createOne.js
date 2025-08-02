@@ -1,5 +1,5 @@
 import errorReq from "../../error.js";
-import PostModel from "../models/Post.js";
+import PostModel from "../../models/Post.js";
 
 const createOne = async (req, res) => {
    try {

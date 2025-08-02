@@ -1,5 +1,5 @@
-import errorReq from "../error.js";
-import PostModel from "../models/Post.js";
+import errorReq from "../../error.js";
+import PostModel from "../../models/Post.js";
 
 const removeOne = async (req, res) => {
     try {

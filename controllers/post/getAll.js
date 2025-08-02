@@ -1,5 +1,5 @@
-import PostModel from "../models/Post.js";
-import errorReq from "../error.js";
+import PostModel from "../../models/Post.js";
+import errorReq from "../../error.js";
 
 const getAll = async (req, res) => {
     try {
