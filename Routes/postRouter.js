@@ -4,7 +4,7 @@ import getOne from '../controllers/post/getOne.js';
 import removeOne from '../controllers/post/removeOne.js';
 import createOne from '../controllers/post/createOne.js';
 import updateOne from '../controllers/post/updateOne.js';
-import * as auth  from "../utils/checkauth.js";
+import auth from "../utils/checkauth.js";
 import { postValid } from "../validations.js";
 
 const router = Router();
