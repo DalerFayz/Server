@@ -1,5 +1,5 @@
-import User from "../models/User.js";
-import errorReq from "../../error.js";
+import User from "../../../models/User.js";
+import errorReq from "../../../error.js";
 
 const email = async (req, res) => {
 

@@ -1,4 +1,4 @@
-import User from "../models/User.js"; 
+import User from "../../../models/User.js"; 
 import errorReq from "../../../error.js";
 
 const authMe = async (req, res) => {
