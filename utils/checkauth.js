@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import errorReq from '../error.js'
+
 
 const auth = (req, res, next) => {
    const token = (req.headers.authorization || '').replace(/Bearer\s?/, '')
@@ -11,9 +11,9 @@ const auth = (req, res, next) => {
         req.userId = decoded._id;
         next();
 
-    } catch(err) { errorReq(500, 'Internal server error') }
+    } catch(err) { console.log(err); return res.status(500).json({ message: 'Internal server error' }) }
 
-   } else { errorReq(403, 'Forbidden') }
+   } else { return res.status(401).json({ message: 'Unauthorized' }) }
 }
 
 export default auth;
