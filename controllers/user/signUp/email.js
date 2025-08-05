@@ -1,10 +1,9 @@
 import User from "../../../models/User.js";
-import errorReq from "../../../error.js";
 
 const email = async (req, res) => {
 
     const exist = await User.findOne({ email: req.body.email });
-    if(exist) errorReq(400, 'This email already exist');
+    if(exist) return res.status(400).json({ message: 'Already registered' });
 
     const code = Math.random().toString(36).slice(-6);
 
@@ -24,7 +23,7 @@ const email = async (req, res) => {
         
         res.status(200).json({ message: 'Code sent to email' });
     
-    } catch(err) { errorReq(500, 'Internal server error') }
+    } catch(err) { console.log(err); return res.status(500).json({ message: 'Internal server error' }) }
 }
 
 export default email;

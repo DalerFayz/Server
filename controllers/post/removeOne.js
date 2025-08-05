@@ -6,11 +6,11 @@ const removeOne = async (req, res) => {
 
         const doc = await PostModel.findOneAndDelete( { _id: req.params.id }, { delete: true } );
 
-        if (!doc) errorReq(404, 'Not found');
+        if (!doc) return res.status(404).json({ message: 'Not found' });
 
         res.json(doc);
 
-    } catch (err) { errorReq(500, 'Internal server error') }
+    } catch (err) { console.log(err); return res.status(500).json({ message: 'Internal server error' }) }
 }
 
 export default removeOne;

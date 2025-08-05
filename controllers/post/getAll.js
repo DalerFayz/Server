@@ -1,5 +1,5 @@
 import PostModel from "../../models/Post.js";
-import errorReq from "../../error.js";
+
 
 const getAll = async (req, res) => {
     try {
@@ -7,7 +7,7 @@ const getAll = async (req, res) => {
         const posts = await PostModel.find().populate('User').exec();
         res.json(posts);
 
-    } catch (err) { errorReq(500, 'Internal server error') } 
+    } catch (err) { console.log(err); return res.status(500).json({ message: 'Internal server error' }) } 
 }
 
 export default getAll;

@@ -1,4 +1,3 @@
-import errorReq from "../../error.js";
 import PostModel from "../../models/Post.js";
 
 const getOne = async (req, res) => {
@@ -7,11 +6,11 @@ const getOne = async (req, res) => {
 
         const doc = await PostModel.findOneAndUpdate( { _id: postId }, { $inc: { viewsCount: 1 } }, { new: true } );
 
-        if (!doc) errorReq(404, 'Not found');
+        if (!doc) return res.status(404).json({ message: 'Not found' });
 
         res.json(doc);
 
-    } catch (err) { errorReq(500, 'Internal server error') }
+    } catch (err) { return res.status(500).json({ message: 'Internal server error' }) }
 };
 
 export default getOne;

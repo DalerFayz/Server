@@ -1,5 +1,4 @@
-
-export default function errorReq(sta, text, req, res) {
+export function errorReq(sta, text, err, req, res) {
 
     if(err) console.log(err);
 

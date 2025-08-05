@@ -1,15 +1,14 @@
 import User from "../../../models/User.js"; 
-import errorReq from "../../../error.js";
 
 const authMe = async (req, res) => {
     try {
 
         const user = await User.findOne({ _id: req.params.id });
-        if(!user) { errorReq(404, 'Not found') }
+        if(!user) return res.status(400).json({ message: 'Not found' });
 
         res.json({ user: user.doc });
 
-    } catch(err) { errorReq(500, 'Internal server error') }
+    } catch(err) { console.log(err); return res.status(500).json({ message: 'Internal server error' }) }
 }
 
 export default authMe;

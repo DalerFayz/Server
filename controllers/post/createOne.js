@@ -1,4 +1,3 @@
-import errorReq from "../../error.js";
 import PostModel from "../../models/Post.js";
 
 const createOne = async (req, res) => {
@@ -13,7 +12,7 @@ const createOne = async (req, res) => {
 
         res.json(doc);
 
-   } catch (err) { errorReq(500, 'Internal server error') }
+   } catch (err) { console.log(err); return res.status(500).json({ message: 'Internal server error' }) }
 }
 
 export default createOne;
