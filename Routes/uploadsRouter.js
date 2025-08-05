@@ -1,6 +1,6 @@
 import { Router } from "express";
 import getUploads from "../controllers/uploads/getUploads.js";
-import * as auth from "../utils/checkauth.js";
+import auth from "../utils/checkauth.js";
 import multer from "multer";
 
 const router = Router();

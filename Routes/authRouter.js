@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { signInValid, signUpValid } from "../validations.js";
 import { complete } from "../controllers/user/signUp/complete.js";
-import * as auth from '../utils/checkauth.js';
-import * as check from '../utils/handleValidationError.js';
+import authMe from '../utils/checkauth.js';
+import check from '../utils/handleValidationError.js';
 import authMe from '../controllers/user/authMe/auth.js';
 import email from "../controllers/user/signUp/email.js";
 import verify from "../controllers/user/signUp/verify.js";
